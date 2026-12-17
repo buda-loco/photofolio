@@ -206,7 +206,11 @@ export default function Block({ block, tinaFieldAttr, useTinaMarkdown = false }:
     return (
       <div
         className={`block-video${vPortrait ? ' block-video--portrait' : ''}${block.frame === 'well' ? ' block-video--well' : ''}`}
-        style={{ '--aspect': vAspect } as CSSProperties}
+        style={{
+          '--aspect': vAspect,
+          // width/height as a plain number, so CSS can cap a tall video by the viewport height
+          ...(vPortrait ? { '--aspect-num': vw / vh } : {}),
+        } as CSSProperties}
         {...(tinaFieldAttr ? { 'data-tina-field': tinaFieldAttr } : {})}
       >
         <div className="video-container">

@@ -225,11 +225,24 @@
 
 /* a portrait video at full column width is taller than the viewport */
 .block-video--portrait .video-container {
-  max-width: 46%;
+  /* 46% of the column, but never taller than ~85% of the viewport
+     (a 9:16 reel at 46% was 1099px tall on a 900px-high screen) */
+  max-width: min(46%, calc(85svh * var(--aspect-num, 1)));
   margin-inline: auto;
 }
 @media (max-width: 768px) {
-  .block-video--portrait .video-container { max-width: 78%; }
+  .block-video--portrait .video-container { max-width: min(78%, calc(85svh * var(--aspect-num, 1))); }
+}
+/* the caption chip starts at the video's left edge, not the column's */
+.project-page .block-video--portrait:not(.block-video--well) .block-caption {
+  margin-left: calc((100% - min(46%, calc(85svh * var(--aspect-num, 1)))) / 2);
+  max-width: min(46%, calc(85svh * var(--aspect-num, 1)));
+}
+@media (max-width: 768px) {
+  .project-page .block-video--portrait:not(.block-video--well) .block-caption {
+    margin-left: calc((100% - min(78%, calc(85svh * var(--aspect-num, 1)))) / 2);
+    max-width: min(78%, calc(85svh * var(--aspect-num, 1)));
+  }
 }
 
 /* frame: "well" — a smaller, centred player set into a darker tone of the

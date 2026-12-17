@@ -110,6 +110,13 @@
     {
       "src": "/images/projects/music-act/benjamin-arnedo-music-act-branding-13.jpg",
       "_template": "hero"
+    },
+    {
+      "_template": "video",
+      "src": "/videos/projects/music-act/musicact-awards-2026.mp4",
+      "poster": "/images/projects/music-act/musicact-awards-2026-poster.jpg",
+      "aspectRatio": "9/16",
+      "caption": "The identity in use at the MusicACT Music Awards 2026. Footage by @creswick_"
     }
   ]
 }
